@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+body{
+  margin:0;height:00vh;overflow:hidden;
+  background:black;font-family:'Caveat',cursive;
+}
+
+/* INTRO */
+#intro{
+  position:fixed;inset:0;background:black;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  color:white;font-size:42px;z-index:20;
+}
+#intro button{
+  margin-top:30px;padding:12px 36px;
+  border:none;border-radius:999px;
+  background:#ff5f90;color:white;
+  font-size:18px;
+  box-shadow:0 0 30px rgba(255,95,144,1);
+}
+
+/* BACKGROUND */
+#bg{
+  position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,160,200,.18), transparent 45%),
+    radial-gradient(circle at 70% 70%, rgba(180,210,255,.18), transparent 45%);
+  pointer-events:none;
+}
+
+/* STAGE */
+#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#content{text-align:center}
+
+/* ENVELOPE */
+#envelope{
+  width:300px;height:180px;background:#f4e9ef;
+  border-radius:18px;
+  box-shadow:0 25px 60px rgba(0,0,0,.45);
+  position:relative;margin:auto;
+}
+#flap{
+  position:absolute;top:0;left:0;width:100%;height:50%;
+  background:#e7dbe2;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+#heart{
+  position:absolute;top:75px;left:50%;
+  transform:translateX(-50%);font-size:26px;
+}
+
+/* LETTER */
+#letter{
+  width:380px;max-width:90vw;
+  background:white;border-radius:18px;
+  padding:30px;margin:22px auto 0;
+  font-size:24px;line-height:1.8;
+  display:none;white-space:pre-line;
+  transition:opacity 1s ease;
+}
+
+/* BUTTON */
+#btn{
+  margin-top:26px;padding:14px 40px;
+  border:none;border-radius:999px;
+  background:#ff5f90;color:white;
+  font-size:18px;
+  box-shadow:0 0 30px rgba(255,95,144,1);
+  animation:glow 2s infinite;
+  position:relative;z-index:10;
+}
+@keyframes glow{
+  0%{box-shadow:0 0 14px rgba(255,95,144,.6)}
+  50%{box-shadow:0 0 40px rgba(255,95,144,1)}
+  100%{box-shadow:0 0 14px rgba(255,95,144,.6)}
+}
+
+/* EDGE GLOW — BRIGHTER */
+.edge{
+  position:fixed;pointer-events:none;
+  opacity:0;transition:opacity 2s ease;
+  filter:blur(2px);
+}
+#top{top:0;left:0;right:0;height:20px;
+  background:linear-gradient(to bottom, rgba(255,180,230,1), transparent)}
+#bottom{bottom:0;left:0;right:0;height:20px;
+  background:linear-gradient(to top, rgba(255,180,230,1), transparent)}
+#left{top:0;bottom:0;left:0;width:20px;
+  background:linear-gradient(to right, rgba(255,180,230,1), transparent)}
+#right{top:0;bottom:0;right:0;width:20px;
+  background:linear-gradient(to left, rgba(255,180,230,1), transparent)}
+
+/* FINAL TEXT */
+#final{
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;font-size:38px;color:white;
+  opacity:0;transition:opacity 2s ease;
+  text-shadow:0 0 30px rgba(255,180,230,1);
+}
+
+/* BYE */
+#bye{
+  position:fixed;bottom:30px;right:30px;
+  font-size:22px;color:white;
+  opacity:0;transition:opacity 1.5s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  hey!!!👋💖
+  <button onclick="start()">continue 💗</button>
+</div>
+
+<div id="bg"></div>
+
+<div id="stage">
+  <div id="content">
+    <div id="envelope">
+      <div id="flap"></div>
+      <div id="heart">💗</div>
+    </div>
+    <div id="letter"></div>
+    <button id="btn" onclick="nextStep()" style="display:none;">OPEN 💌</button>
+  </div>
+</div>
+
+<div class="edge" id="top"></div>
+<div class="edge" id="bottom"></div>
+<div class="edge" id="left"></div>
+<div class="edge" id="right"></div>
+
+<div id="final">
+  this is how my life glows<br>
+  because of you 💗
+</div>
+
+<div id="bye">bye 💗</div>
+
+<script>
+const texts=[
+ "hey…\n\nthis isn’t a question.",
+ "it’s just something i made for you.",
+ "🌹 Happy Rose Day\nhere's a rose for the most beautiful person I've ever known",
+ "🍫 Happy Chocolate Day\nif smiles were chocolates you'd have many",
+ "🧸 Happy Teddy Day\nteddies are as cute as you",
+ "❤️ Happy Valentines Day\nthis is just something small and stupid I made 😭...and trust me i really like you (just saying because it's a day when love is expressed so...) "];
+
+let step=0,typing=false;
+const envelope=document.getElementById("envelope");
+const letter=document.getElementById("letter");
+const btn=document.getElementById("btn");
+const final=document.getElementById("final");
+const edges=document.querySelectorAll(".edge");
+const intro=document.getElementById("intro");
+const bye=document.getElementById("bye");
+
+function start(){
+  intro.style.display="none";
+  btn.style.display="inline-block";
+}
+
+function typeText(text,i=0){
+  if(i===0) letter.textContent="";
+  if(i<text.length){
+    letter.textContent+=text.charAt(i);
+    setTimeout(()=>typeText(text,i+1),45);
+  }else typing=false;
+}
+
+function nextStep(){
+  if(typing) return;
+
+  if(step===0){
+    envelope.style.display="none";
+    letter.style.display="block";
+  }
+
+  if(step<texts.length){
+    typing=true;
+    typeText(texts[step]);
+    btn.innerText="NEXT ✨";
+    step++;
+  }else{
+    /* REMOVE LETTER */
+    letter.style.opacity=0;
+
+    /* EDGE + FINAL GLOW */
+    setTimeout(()=>{
+      letter.style.display="none";
+      edges.forEach(e=>e.style.opacity=1);
+      final.style.opacity=1;
+    },800);
+
+    /* BYE + CLOSE */
+    setTimeout(()=>bye.style.opacity=1,3000);
+    setTimeout(()=>window.close(),6000);
+
+    btn.style.display="none";
+  }
+}
+</script>
+
+</body>
+</html>
